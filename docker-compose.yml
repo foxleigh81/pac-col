@@ -1,8 +1,24 @@
 services:
+  paccol-api:
+    build: ./api
+    image: paccol-api:latest
+    container_name: paccol-api
+    environment:
+      - DATA_DIR=/data
+      - PORT=3000
+    volumes:
+      - paccol-data:/data
+    restart: unless-stopped
+
   paccol:
     build: .
     image: paccol:latest
     container_name: paccol
+    depends_on:
+      - paccol-api
     ports:
       - "4400:80"
     restart: unless-stopped
+
+volumes:
+  paccol-data:

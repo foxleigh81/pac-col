@@ -1052,7 +1052,7 @@
       this.level = 1;
       this.score = 0;
       this.high = parseInt(localStorage.getItem('paccol_high') || '0', 10);
-      this.scoresTable = this.loadHighScores();
+      // Local cached top score — the *real* leaderboard lives on the server.
       this.sessionStats = this.loadSessionStats();
       this.dailyMode = false;       // true during a daily challenge run
       this._origRandom = Math.random;
@@ -1082,6 +1082,8 @@
       this.bindInput();
       this.renderHUD();
       this.refreshSessionStatsPanel();
+      // Initial leaderboard fetch on the title screen
+      this.refreshTitleLeaderboard();
     }
 
     // Adjust the canvas backing store for current viewport + DPR, and scale
@@ -1334,28 +1336,53 @@
       this.saveSessionStats();
     }
 
-    loadHighScores() {
+    // ---- Global leaderboard (centralised, shared between all players) ----
+    async fetchLeaderboard(limit = 10) {
       try {
-        const raw = JSON.parse(localStorage.getItem('paccol_scores') || '[]');
-        if (Array.isArray(raw)) return raw.slice(0, 5);
-      } catch (_) {}
-      return [];
+        const res = await fetch(`/api/scores?limit=${limit}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.statusText);
+        const data = await res.json();
+        return data.scores || [];
+      } catch (e) {
+        console.warn('[leaderboard] fetch failed', e);
+        return null; // null signals "unavailable"
+      }
     }
-    saveHighScores() {
+
+    async submitLeaderboard(initials, score, level) {
       try {
-        localStorage.setItem('paccol_scores', JSON.stringify(this.scoresTable.slice(0, 5)));
-      } catch (_) {}
+        const res = await fetch('/api/scores', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ initials, score, level }),
+        });
+        if (!res.ok) throw new Error(res.statusText);
+        return await res.json();   // { ok, rank, total, entry }
+      } catch (e) {
+        console.warn('[leaderboard] submit failed', e);
+        return null;
+      }
     }
-    qualifiesForHighScore(score) {
-      if (score <= 0) return false;
-      if (this.scoresTable.length < 5) return true;
-      return score > this.scoresTable[this.scoresTable.length - 1].score;
+
+    /** Build an HTML chunk for the leaderboard, with optional rank highlight. */
+    renderLeaderboardHTML(scores, opts = {}) {
+      if (!scores)        return `<div class="lb-empty">Leaderboard unavailable.</div>`;
+      if (!scores.length) return `<div class="lb-empty">No scores yet — be the first!</div>`;
+      const { highlightRank } = opts;
+      const rows = scores.map((s, i) => {
+        const rank = i + 1;
+        const cls  = (highlightRank && rank === highlightRank) ? 'hs-row hs-highlight' : 'hs-row';
+        return `<div class="${cls}"><span>${rank}.</span><span>${s.initials}</span><span>${(s.score|0).toLocaleString()}</span><span>L${s.level}</span></div>`;
+      }).join('');
+      return `<div class="hs-list">${rows}</div>`;
     }
-    submitHighScore(initials, score, level) {
-      this.scoresTable.push({ initials: (initials || '???').toUpperCase().slice(0, 3), score, level });
-      this.scoresTable.sort((a, b) => b.score - a.score);
-      this.scoresTable = this.scoresTable.slice(0, 5);
-      this.saveHighScores();
+
+    async refreshTitleLeaderboard() {
+      const el = document.getElementById('lb-title');
+      if (!el) return;
+      el.innerHTML = `<div class="lb-empty">Loading leaderboard…</div>`;
+      const scores = await this.fetchLeaderboard(10);
+      el.innerHTML = `<div class="lb-title-head">LEADERBOARD</div>` + this.renderLeaderboardHTML(scores);
     }
     renderRunStats() {
       if (!this.stats) return '';
@@ -2122,31 +2149,6 @@
         }
       }
 
-      // Daily rotating tip on the title screen
-      const tipBank = [
-        'Chain pellets without stopping — long combos triple your score.',
-        'Save power pellets for when multiple ghosts are close — eat all four for 3000+ bonus.',
-        'The laser power-up fires along your current axis — stop before grabbing it to aim.',
-        'A bomb inside the ghost house is perfect for big multi-hits on a boss level.',
-        'Speed boost makes cornering tighter — line up turns a beat earlier.',
-        'Freeze + combo chain = huge safe score. Plan your pellets.',
-        'Use the mini-map (top-left) to see ghosts sneaking through tunnels.',
-        'A flawless level (no deaths) awards a hefty score bonus.',
-        'Fruit appears after eating about a third of the pellets. Then again near the end.',
-        'Every 5th level is a special. Every 10th is a boss. Every 8 is a new world.',
-        'The magnet gobbles pellets around you — great for building combos.',
-        'Tap C for a CRT vibe. Tap B to silence music. Tap M to mute everything.',
-        'Ghosts speed up as you clear pellets — don\'t dawdle near the end.',
-        'In Fruit Rush you have 30 seconds to grab as many fruits as you can.',
-        'Blackout levels shrink your vision — memorise the corners.',
-      ];
-      const dayTip = document.getElementById('daily-tip');
-      if (dayTip) {
-        const day = Math.floor(Date.now() / 86400000);
-        const pick = tipBank[day % tipBank.length];
-        dayTip.innerHTML = `<b>TIP</b>${pick}`;
-      }
-
       // First-run tutorial tip
       const tip = document.getElementById('tutorial-tip');
       const tipBtn = document.getElementById('tip-dismiss');
@@ -2590,15 +2592,17 @@
             this.clearRunState();
             this.endDaily();
 
-            let initialsHtml = '';
-            if (this.qualifiesForHighScore(this.score)) {
-              const last = localStorage.getItem('paccol_last_initials') || 'COL';
-              const raw = prompt(`New high score! Enter initials (3 letters):`, last) || last;
-              const init = (raw || '???').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3).padEnd(3, '_');
-              localStorage.setItem('paccol_last_initials', init);
-              this.submitHighScore(init, this.score, this.level);
-              initialsHtml = `<div class="hs-title">NEW HIGH SCORE!</div>`;
+            // Prompt for initials (always, with last-used pre-filled). If
+            // they cancel, we use the previous value or "COL".
+            const lastInit = localStorage.getItem('paccol_last_initials') || 'COL';
+            let initials = lastInit;
+            if (this.score > 0) {
+              const raw = prompt('Enter your initials (3 letters):', lastInit);
+              if (raw !== null) initials = raw;
             }
+            initials = (initials || '???').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3).padEnd(3, '_');
+            localStorage.setItem('paccol_last_initials', initials);
+
             let dailyHtml = '';
             if (this.dailyMode) {
               const d = new Date();
@@ -2610,15 +2614,35 @@
               dailyHtml = `<div class="daily-finish">DAILY CHALLENGE #${seed}</div>
                            <button id="copy-daily-btn" class="neon-btn small" data-copy="${encodeURIComponent(shareText)}">COPY RESULT</button>`;
             }
-            const body = `
-              ${initialsHtml}
+
+            // Show overlay immediately with a placeholder while we hit the API
+            const placeholder = `
               ${dailyHtml}
-              <div class="hs-final">Final score ${this.score} · Level ${this.level}</div>
+              <div class="hs-final">Final score ${this.score.toLocaleString()} · Level ${this.level}</div>
               ${this.renderRunStats()}
-              ${this.renderHighScoreList()}
+              <div id="lb-overlay" class="hs-list-wrap">
+                <div class="lb-empty">Submitting score…</div>
+              </div>
               <div class="hs-prompt">Press Enter to restart</div>
             `;
-            this.showOverlay('GAME <span class="accent">OVER</span>', body);
+            this.showOverlay('GAME <span class="accent">OVER</span>', placeholder);
+
+            // Submit + refresh leaderboard async; update the placeholder
+            (async () => {
+              const submitRes = (this.score > 0 && !this.dailyMode)
+                ? await this.submitLeaderboard(initials, this.score, this.level)
+                : null;
+              const scores = await this.fetchLeaderboard(10);
+              const lbEl = document.getElementById('lb-overlay');
+              if (!lbEl) return;
+              const rank = submitRes ? submitRes.rank : null;
+              let head = `<div class="hs-title">LEADERBOARD</div>`;
+              if (rank === 1)            head = `<div class="hs-title">🏆 #1 — NEW HIGH SCORE!</div>`;
+              else if (rank && rank <= 10) head = `<div class="hs-title">🎉 RANK #${rank} ON THE LEADERBOARD</div>`;
+              else if (rank)              head = `<div class="hs-title">RANK #${rank}</div>`;
+              else if (this.dailyMode)    head = `<div class="hs-title">LEADERBOARD (daily runs not submitted)</div>`;
+              lbEl.innerHTML = head + this.renderLeaderboardHTML(scores, { highlightRank: rank });
+            })();
             // Wire the copy button after injection
             setTimeout(() => {
               const btn = document.getElementById('copy-daily-btn');
@@ -3627,6 +3651,7 @@
         { key: 'fs',      label: `FULLSCREEN`                                   },
         { key: 'resume',  label: `RESUME`                                       },
         { key: 'restart', label: `RESTART RUN`                                  },
+        { key: 'quit',    label: `QUIT TO MENU`                                 },
       ];
 
       const bw = 340, bh = 44;
@@ -3722,6 +3747,48 @@
           this.paused = false;
           this.start();
           break;
+        case 'quit':
+          this.quitToMenu();
+          break;
+      }
+    }
+
+    /** Stop the active run, save its state for Continue, return to title overlay. */
+    quitToMenu() {
+      // Persist the run so the title's CONTINUE button works for them
+      this.saveRunState();
+      this.audio.stopMusic();
+      this.audio.stopWaka();
+      this.audio.muteSiren(true);
+      this.audio.stopFright();
+      this.paused = false;
+      this.running = false;
+      this.state = 'title';
+      // Restore the title-screen overlay text in case a previous game-over
+      // had replaced it with the leaderboard / stats markup.
+      const titleEl = document.querySelector('.title');
+      const subEl   = document.querySelector('.subtitle');
+      if (titleEl) titleEl.innerHTML = 'PAC<span class="accent">COL</span>';
+      if (subEl)   subEl.innerHTML   = 'For Colette x';
+      // Refresh CONTINUE button + leaderboard
+      this.refreshContinueButton();
+      this.refreshTitleLeaderboard();
+      this.refreshSessionStatsPanel();
+      // Show the overlay
+      const overlay = document.getElementById('overlay');
+      if (overlay) overlay.classList.add('visible');
+    }
+
+    /** Make sure the CONTINUE Lxx button reflects the current saved-run state. */
+    refreshContinueButton() {
+      const btn = document.getElementById('continue-btn');
+      if (!btn) return;
+      const saved = this.loadRunState();
+      if (saved && saved.level && saved.level > 1) {
+        btn.hidden = false;
+        btn.textContent = `CONTINUE L${saved.level}`;
+      } else {
+        btn.hidden = true;
       }
     }
 

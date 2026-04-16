@@ -103,14 +103,24 @@ Boss level), "PacCol Legend" (100,000 points), "Orchard King" (clear a Fruit Rus
 
 ## High scores + session stats
 
-Top 5 with 3-letter initials, persisted in `localStorage`, shown on game over along with
-a per-run stat breakdown. The title screen also shows lifetime session stats: runs, total
-score, total pellets, total ghosts, high, and best level reached.
+A **central leaderboard** (top 100 stored, top 10 displayed) is shared between
+all players via a small Node API service alongside the game. On game over,
+scores are submitted with 3-letter initials and the player's rank comes back;
+the leaderboard is shown both on the title overlay and the game-over screen,
+with the player's row highlighted. Daily-challenge runs are excluded from the
+shared board.
+
+Per-browser lifetime session stats (runs, total score, total pellets, total
+ghosts, best level) are shown on the title. **Achievements stay local** to
+each browser (`localStorage`).
 
 ## Stack
 
-- Vanilla HTML5 Canvas + Web Audio API — no build step.
-- Served statically via nginx in a small Alpine container.
+- Vanilla HTML5 Canvas + Web Audio API for the game (no build step).
+- Tiny Node 20 HTTP server (`api/server.js`, zero deps) for the leaderboard,
+  persisting JSON to a Docker named volume so scores survive container restarts.
+- nginx in an Alpine container serves the static game and proxies `/api/*`
+  to the API container — same-origin from the browser, no CORS dance.
 
 ## Stop
 
