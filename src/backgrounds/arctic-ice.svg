@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#01142a"/>
+      <stop offset="60%" stop-color="#033163"/>
+      <stop offset="100%" stop-color="#0a5a9a"/>
+    </linearGradient>
+    <linearGradient id="aurora1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ad4ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7ad4ff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7ad4ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aaffcc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#aaffcc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#aaffcc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a0c0ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a0c0ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a0c0ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8dbff"/>
+      <stop offset="100%" stop-color="#4287be"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Aurora curtains -->
+  <g filter="url(#glow)" opacity="0.9">
+    <path d="M-50 100 C 300 60, 500 220, 800 140 C 1100 80, 1400 220, 1720 160 C 1850 140, 1920 180, 1970 160 L1970 260 C 1920 280, 1850 240, 1720 260 C 1400 320, 1100 180, 800 240 C 500 320, 300 160, -50 200 Z"
+          fill="url(#aurora1)"/>
+    <path d="M-50 240 C 250 300, 540 180, 880 280 C 1180 360, 1480 220, 1720 320 C 1820 360, 1920 340, 1970 360 L1970 420 C 1900 440, 1800 400, 1720 420 C 1480 300, 1180 440, 880 360 C 540 280, 250 380, -50 340 Z"
+          fill="url(#aurora2)"/>
+    <path d="M-50 360 C 280 440, 600 320, 920 420 C 1220 520, 1540 360, 1820 460 C 1900 480, 1960 460, 1970 480 L1970 540 C 1900 560, 1820 520, 1540 540 C 1220 620, 920 500, 600 540 C 280 580, -50 540, -50 540 Z"
+          fill="url(#aurora3)"/>
+  </g>
+
+  <!-- Stars -->
+  <g fill="#fff">
+    <circle cx="120" cy="80" r="1.5" opacity="0.8"/>
+    <circle cx="260" cy="40" r="1.2" opacity="0.7"/>
+    <circle cx="440" cy="100" r="1.6" opacity="0.9"/>
+    <circle cx="700" cy="60"  r="1.2" opacity="0.6"/>
+    <circle cx="1200" cy="40" r="1.5" opacity="0.8"/>
+    <circle cx="1480" cy="90" r="1.2" opacity="0.7"/>
+    <circle cx="1680" cy="60" r="1.8" opacity="0.9"/>
+    <circle cx="1840" cy="110" r="1.3" opacity="0.8"/>
+  </g>
+
+  <!-- Distant mountains (far, light) -->
+  <path d="M0 650 L 160 520 L 280 610 L 420 500 L 560 600 L 700 530 L 860 610 L 960 550 L 1100 620 L 1240 510 L 1400 600 L 1540 520 L 1700 620 L 1840 540 L 1920 600 L 1920 680 L 0 680 Z"
+        fill="#5f8ac0" opacity="0.45"/>
+
+  <!-- Near mountains — white capped -->
+  <path d="M0 780 L 140 620 L 280 740 L 440 600 L 600 740 L 760 640 L 920 740 L 1080 620 L 1240 740 L 1400 620 L 1560 740 L 1720 640 L 1920 730 L 1920 820 L 0 820 Z"
+        fill="url(#snow)"/>
+  <path d="M140 620 L 120 670 L 160 670 Z
+           M440 600 L 420 650 L 460 650 Z
+           M760 640 L 740 680 L 780 680 Z
+           M1080 620 L 1060 670 L 1100 670 Z
+           M1400 620 L 1380 670 L 1420 670 Z
+           M1720 640 L 1700 680 L 1740 680 Z"
+        fill="#fff"/>
+
+  <!-- Snowdrift foreground -->
+  <path d="M0 920 Q 480 880, 960 940 T 1920 920 L 1920 1080 L 0 1080 Z"
+        fill="#e3f3ff" opacity="0.9"/>
+
+  <!-- Pine trees -->
+  <g fill="#023060">
+    <g transform="translate(80 820)">
+      <rect x="-4" y="0" width="8" height="30"/>
+      <path d="M-22 0 L 22 0 L 0 -50 Z"/>
+      <path d="M-18 -30 L 18 -30 L 0 -70 Z"/>
+      <path d="M-14 -56 L 14 -56 L 0 -90 Z"/>
+    </g>
+    <g transform="translate(220 840)">
+      <rect x="-3" y="0" width="6" height="24"/>
+      <path d="M-16 0 L 16 0 L 0 -36 Z"/>
+      <path d="M-13 -20 L 13 -20 L 0 -52 Z"/>
+    </g>
+    <g transform="translate(1720 820)">
+      <rect x="-4" y="0" width="8" height="30"/>
+      <path d="M-22 0 L 22 0 L 0 -50 Z"/>
+      <path d="M-18 -30 L 18 -30 L 0 -70 Z"/>
+      <path d="M-14 -56 L 14 -56 L 0 -90 Z"/>
+    </g>
+    <g transform="translate(1850 850)">
+      <rect x="-3" y="0" width="6" height="24"/>
+      <path d="M-14 0 L 14 0 L 0 -32 Z"/>
+      <path d="M-11 -18 L 11 -18 L 0 -44 Z"/>
+    </g>
+  </g>
+
+  <!-- Falling snowflakes (static; animation is in-canvas) -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="250" cy="300" r="2"/>
+    <circle cx="420" cy="540" r="1.4"/>
+    <circle cx="620" cy="420" r="2.2"/>
+    <circle cx="880" cy="200" r="1.3"/>
+    <circle cx="1140" cy="380" r="1.6"/>
+    <circle cx="1380" cy="480" r="1.8"/>
+    <circle cx="1600" cy="300" r="1.2"/>
+    <circle cx="1800" cy="520" r="1.5"/>
+  </g>
+</svg>

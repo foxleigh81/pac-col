@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#200500"/>
+      <stop offset="55%" stop-color="#5a1100"/>
+      <stop offset="100%" stop-color="#ff4400"/>
+    </linearGradient>
+    <radialGradient id="lavaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd86a"/>
+      <stop offset="40%" stop-color="#ff7733" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff4400" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lavaStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe07a"/>
+      <stop offset="100%" stop-color="#ff3c00"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Background haze -->
+  <ellipse cx="960" cy="1080" rx="1200" ry="600" fill="url(#lavaGlow)" opacity="0.55"/>
+
+  <!-- Distant far volcanoes -->
+  <g opacity="0.55" fill="#3a0a00">
+    <path d="M-50 700 L 260 440 L 540 700 Z"/>
+    <path d="M1400 700 L 1700 420 L 1980 700 Z"/>
+  </g>
+
+  <!-- Mid volcano left -->
+  <path d="M100 770 L 320 430 L 560 770 Z" fill="#1a0500"/>
+  <!-- Crater lava -->
+  <ellipse cx="320" cy="450" rx="46" ry="18" fill="url(#lavaStream)"/>
+  <!-- Lava stream down -->
+  <path d="M320 450 C 320 520, 300 560, 280 620 L 300 620 C 320 560, 340 520, 340 450 Z"
+        fill="url(#lavaStream)" filter="url(#glow)"/>
+  <!-- Smoke plume -->
+  <g fill="#000" opacity="0.55">
+    <ellipse cx="320" cy="380" rx="40" ry="20"/>
+    <ellipse cx="310" cy="340" rx="55" ry="22"/>
+    <ellipse cx="340" cy="290" rx="70" ry="26"/>
+    <ellipse cx="320" cy="230" rx="90" ry="30"/>
+  </g>
+
+  <!-- Mid volcano right -->
+  <path d="M1360 770 L 1600 400 L 1860 770 Z" fill="#1a0500"/>
+  <ellipse cx="1600" cy="420" rx="52" ry="20" fill="url(#lavaStream)"/>
+  <path d="M1600 420 C 1600 500, 1620 540, 1640 620 L 1620 620 C 1580 540, 1580 500, 1580 420 Z"
+        fill="url(#lavaStream)" filter="url(#glow)"/>
+  <g fill="#000" opacity="0.55">
+    <ellipse cx="1600" cy="350" rx="44" ry="20"/>
+    <ellipse cx="1580" cy="310" rx="58" ry="22"/>
+    <ellipse cx="1610" cy="260" rx="74" ry="26"/>
+    <ellipse cx="1600" cy="200" rx="96" ry="32"/>
+  </g>
+
+  <!-- Lava sea -->
+  <rect x="0" y="770" width="1920" height="310" fill="#ff4400"/>
+  <rect x="0" y="770" width="1920" height="310" fill="url(#lavaGlow)" opacity="0.7"/>
+
+  <!-- Lava ripple highlights -->
+  <g stroke="#ffd86a" stroke-width="1.5" fill="none" opacity="0.7">
+    <path d="M40 820 Q 100 810, 180 820 T 340 820 T 500 820 T 660 820 T 820 820"/>
+    <path d="M1140 830 Q 1220 820, 1300 830 T 1460 830 T 1620 830 T 1780 830 T 1920 830"/>
+    <path d="M80 900 Q 180 890, 280 900 T 460 900 T 640 900 T 820 900"/>
+    <path d="M1100 910 Q 1200 900, 1300 910 T 1500 910 T 1700 910 T 1900 910"/>
+  </g>
+
+  <!-- Foreground rocks -->
+  <g fill="#100300">
+    <path d="M0 970 L 120 900 L 260 970 L 360 920 L 520 1000 L 0 1080 Z"/>
+    <path d="M1400 990 L 1540 920 L 1700 990 L 1820 940 L 1920 1000 L 1920 1080 L 1400 1080 Z"/>
+  </g>
+
+  <!-- Embers -->
+  <g fill="#ffb84a">
+    <circle cx="500" cy="560" r="2"/>
+    <circle cx="620" cy="480" r="1.5"/>
+    <circle cx="820" cy="520" r="2.5"/>
+    <circle cx="1080" cy="460" r="1.8"/>
+    <circle cx="1220" cy="560" r="2"/>
+    <circle cx="1340" cy="500" r="1.4"/>
+  </g>
+</svg>

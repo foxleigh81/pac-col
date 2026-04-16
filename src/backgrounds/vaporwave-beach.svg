@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e0a4a"/>
+      <stop offset="55%" stop-color="#6b2c91"/>
+      <stop offset="100%" stop-color="#ff95b8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7a0"/>
+      <stop offset="60%" stop-color="#ffd2f2"/>
+      <stop offset="100%" stop-color="#ff95b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a104b"/>
+      <stop offset="100%" stop-color="#0c0420"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="660" fill="url(#sky)"/>
+  <rect y="660" width="1920" height="420" fill="url(#floor)"/>
+
+  <!-- Sun / moon disc -->
+  <circle cx="960" cy="520" r="260" fill="url(#sun)"/>
+  <circle cx="960" cy="520" r="130" fill="#ffe9a8" opacity="0.85"/>
+
+  <!-- Sparse stars -->
+  <g fill="#fff">
+    <circle cx="180" cy="140" r="1.5" opacity="0.7"/>
+    <circle cx="360" cy="90"  r="1.2" opacity="0.9"/>
+    <circle cx="540" cy="200" r="1.8" opacity="0.6"/>
+    <circle cx="1380" cy="120" r="1.5" opacity="0.8"/>
+    <circle cx="1600" cy="190" r="1.2" opacity="0.6"/>
+    <circle cx="1760" cy="70"  r="1.8" opacity="0.7"/>
+  </g>
+
+  <!-- Classical column — left -->
+  <g fill="#e7d0ff" opacity="0.85">
+    <rect x="90" y="300" width="80" height="330"/>
+    <rect x="80" y="300" width="100" height="20"/>
+    <rect x="75" y="285" width="110" height="18"/>
+    <rect x="80" y="630" width="100" height="20"/>
+    <rect x="75" y="648" width="110" height="20"/>
+    <rect x="94" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+    <rect x="118" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+    <rect x="142" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+  </g>
+
+  <!-- Classical column — right -->
+  <g fill="#e7d0ff" opacity="0.85">
+    <rect x="1750" y="300" width="80" height="330"/>
+    <rect x="1740" y="300" width="100" height="20"/>
+    <rect x="1735" y="285" width="110" height="18"/>
+    <rect x="1740" y="630" width="100" height="20"/>
+    <rect x="1735" y="648" width="110" height="20"/>
+    <rect x="1754" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+    <rect x="1778" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+    <rect x="1802" y="320" width="6" height="305" opacity="0.35" fill="#ffffff"/>
+  </g>
+
+  <!-- Floating low-poly shapes -->
+  <g filter="url(#glow)">
+    <!-- Cube wireframe -->
+    <g stroke="#80ffdf" stroke-width="2" fill="none">
+      <rect x="260" y="160" width="60" height="60"/>
+      <rect x="280" y="140" width="60" height="60"/>
+      <line x1="260" y1="160" x2="280" y2="140"/>
+      <line x1="320" y1="160" x2="340" y2="140"/>
+      <line x1="260" y1="220" x2="280" y2="200"/>
+      <line x1="320" y1="220" x2="340" y2="200"/>
+    </g>
+    <!-- Pyramid -->
+    <g stroke="#ffa3e1" stroke-width="2" fill="none">
+      <path d="M1480 260 L1550 180 L1620 260 Z"/>
+      <path d="M1480 260 L1620 260"/>
+      <path d="M1480 260 L1500 280 L1620 260"/>
+      <path d="M1550 180 L1500 280"/>
+    </g>
+  </g>
+
+  <!-- Dolphin silhouette arcing -->
+  <g fill="#ffa3e1" opacity="0.8" filter="url(#glow)">
+    <path d="M380 700 Q 480 540 640 680 Q 520 620 460 720 Z"/>
+    <path d="M472 604 L 500 574 L 486 612 Z"/>
+  </g>
+
+  <!-- Checkered floor -->
+  <g>
+    <path d="M0 700 L 1920 700 L 1920 1080 L 0 1080 Z" fill="#0c0420"/>
+    <g fill="#ff87c4" opacity="0.22">
+      <path d="M0 720 L960 720 L0 900 Z"/>
+      <path d="M1920 720 L960 720 L1920 900 Z"/>
+      <path d="M0 1080 L960 1080 L960 900 L0 820 Z"/>
+      <path d="M1920 1080 L960 1080 L960 900 L1920 820 Z"/>
+    </g>
+  </g>
+
+  <!-- Horizon glow line -->
+  <line x1="0" y1="700" x2="1920" y2="700" stroke="#80ffdf" stroke-width="1.5" opacity="0.6"/>
+</svg>

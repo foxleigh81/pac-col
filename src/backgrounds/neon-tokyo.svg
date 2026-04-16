@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0325"/>
+      <stop offset="50%" stop-color="#2a0740"/>
+      <stop offset="100%" stop-color="#4a0c5f"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0fb"/>
+      <stop offset="70%" stop-color="#ff6ec7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff6ec7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Moon -->
+  <circle cx="1450" cy="260" r="180" fill="url(#moon)"/>
+  <circle cx="1450" cy="260" r="95" fill="#ffe3f3"/>
+
+  <!-- Distant skyline -->
+  <g opacity="0.55" fill="#1a0640">
+    <rect x="0"    y="520" width="130" height="560"/>
+    <rect x="140"  y="560" width="90"  height="520"/>
+    <rect x="240"  y="500" width="110" height="580"/>
+    <rect x="360"  y="540" width="80"  height="540"/>
+    <rect x="450"  y="480" width="130" height="600"/>
+    <rect x="590"  y="530" width="90"  height="550"/>
+    <rect x="1240" y="500" width="120" height="580"/>
+    <rect x="1370" y="560" width="90"  height="520"/>
+    <rect x="1470" y="520" width="110" height="560"/>
+    <rect x="1590" y="480" width="140" height="600"/>
+    <rect x="1740" y="540" width="90"  height="540"/>
+    <rect x="1835" y="500" width="85"  height="580"/>
+  </g>
+
+  <!-- Mid skyline — cyan-tinted -->
+  <g fill="#071026">
+    <rect x="30"   y="620" width="160" height="460"/>
+    <rect x="200"  y="650" width="110" height="430"/>
+    <rect x="330"  y="600" width="140" height="480"/>
+    <rect x="480"  y="640" width="110" height="440"/>
+    <rect x="600"  y="580" width="160" height="500"/>
+    <rect x="770"  y="660" width="100" height="420"/>
+    <rect x="1070" y="640" width="110" height="440"/>
+    <rect x="1190" y="580" width="150" height="500"/>
+    <rect x="1350" y="630" width="120" height="450"/>
+    <rect x="1480" y="600" width="150" height="480"/>
+    <rect x="1640" y="660" width="100" height="420"/>
+    <rect x="1750" y="610" width="170" height="470"/>
+  </g>
+
+  <!-- Windows: dots of cyan & pink -->
+  <g fill="#00f0ff" filter="url(#glow)">
+    <rect x="55"   y="660" width="6" height="6"/>
+    <rect x="95"   y="720" width="6" height="6"/>
+    <rect x="135"  y="680" width="6" height="6"/>
+    <rect x="355"  y="640" width="6" height="6"/>
+    <rect x="395"  y="700" width="6" height="6"/>
+    <rect x="620"  y="620" width="6" height="6"/>
+    <rect x="700"  y="680" width="6" height="6"/>
+    <rect x="1080" y="680" width="6" height="6"/>
+    <rect x="1220" y="620" width="6" height="6"/>
+    <rect x="1300" y="760" width="6" height="6"/>
+    <rect x="1510" y="640" width="6" height="6"/>
+    <rect x="1660" y="700" width="6" height="6"/>
+    <rect x="1800" y="660" width="6" height="6"/>
+    <rect x="1870" y="720" width="6" height="6"/>
+  </g>
+  <g fill="#ff6ec7" filter="url(#glow)">
+    <rect x="85"   y="700" width="6" height="6"/>
+    <rect x="245"  y="720" width="6" height="6"/>
+    <rect x="375"  y="680" width="6" height="6"/>
+    <rect x="510"  y="720" width="6" height="6"/>
+    <rect x="640"  y="700" width="6" height="6"/>
+    <rect x="790"  y="760" width="6" height="6"/>
+    <rect x="1110" y="740" width="6" height="6"/>
+    <rect x="1250" y="700" width="6" height="6"/>
+    <rect x="1390" y="720" width="6" height="6"/>
+    <rect x="1530" y="700" width="6" height="6"/>
+    <rect x="1695" y="820" width="6" height="6"/>
+    <rect x="1830" y="720" width="6" height="6"/>
+  </g>
+
+  <!-- Billboards -->
+  <g filter="url(#glow)">
+    <rect x="80"  y="400" width="90"  height="46" fill="none" stroke="#ff2bd6" stroke-width="4"/>
+    <text x="125" y="430" text-anchor="middle" font-family="monospace" font-size="28" fill="#ff2bd6">愛</text>
+    <rect x="1700" y="440" width="110" height="52" fill="none" stroke="#00f0ff" stroke-width="4"/>
+    <text x="1755" y="476" text-anchor="middle" font-family="monospace" font-size="30" fill="#00f0ff">東京</text>
+  </g>
+
+  <!-- Neon horizontal cable -->
+  <line x1="0" y1="820" x2="1920" y2="820" stroke="#ff2bd6" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Reflected wet street vibe -->
+  <rect x="0" y="980" width="1920" height="100" fill="#2a0b4a" opacity="0.6"/>
+</svg>

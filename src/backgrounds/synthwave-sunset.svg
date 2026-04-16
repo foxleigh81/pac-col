@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#120028"/>
+      <stop offset="45%" stop-color="#6b0b6b"/>
+      <stop offset="70%" stop-color="#ff4d8d"/>
+      <stop offset="100%" stop-color="#ff924a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff29a"/>
+      <stop offset="55%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#ff5088"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a0226"/>
+      <stop offset="100%" stop-color="#0a0014"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="650" fill="url(#sky)"/>
+  <rect y="650" width="1920" height="430" fill="url(#ground)"/>
+
+  <!-- Sun -->
+  <circle cx="960" cy="620" r="220" fill="url(#sun)"/>
+  <!-- Sun slats -->
+  <g fill="#6b0b6b">
+    <rect x="740" y="700" width="440" height="12"/>
+    <rect x="740" y="735" width="440" height="10"/>
+    <rect x="740" y="765" width="440" height="8"/>
+    <rect x="740" y="790" width="440" height="7"/>
+    <rect x="740" y="812" width="440" height="6"/>
+  </g>
+
+  <!-- Distant mountain range -->
+  <path d="M0 640 L 120 540 L 240 620 L 360 500 L 490 600 L 610 540 L 740 610 L 800 580 L 1920 620 L 1920 660 L 0 660 Z"
+        fill="#2a0340" opacity="0.85"/>
+  <path d="M1120 640 L 1250 520 L 1380 600 L 1500 480 L 1620 570 L 1750 530 L 1920 610 L 1920 660 L 1120 660 Z"
+        fill="#2a0340" opacity="0.85"/>
+
+  <!-- Nearer mountain layer -->
+  <path d="M0 670 L 160 560 L 300 640 L 460 540 L 620 640 L 770 570 L 870 620 L 1060 620 L 1180 570 L 1340 640 L 1500 540 L 1680 630 L 1920 570 L 1920 700 L 0 700 Z"
+        fill="#1a0226"/>
+
+  <!-- Grid floor (faint perspective lines) -->
+  <g stroke="#ff5088" stroke-width="1" opacity="0.55">
+    <line x1="0"    y1="720" x2="1920" y2="720"/>
+    <line x1="0"    y1="760" x2="1920" y2="760"/>
+    <line x1="0"    y1="810" x2="1920" y2="810"/>
+    <line x1="0"    y1="870" x2="1920" y2="870"/>
+    <line x1="0"    y1="940" x2="1920" y2="940"/>
+    <line x1="0"    y1="1020" x2="1920" y2="1020"/>
+  </g>
+  <g stroke="#ff5088" stroke-width="1" opacity="0.45">
+    <line x1="-200"  y1="1080" x2="960" y2="700"/>
+    <line x1="120"   y1="1080" x2="960" y2="700"/>
+    <line x1="360"   y1="1080" x2="960" y2="700"/>
+    <line x1="560"   y1="1080" x2="960" y2="700"/>
+    <line x1="720"   y1="1080" x2="960" y2="700"/>
+    <line x1="1200"  y1="1080" x2="960" y2="700"/>
+    <line x1="1360"  y1="1080" x2="960" y2="700"/>
+    <line x1="1560"  y1="1080" x2="960" y2="700"/>
+    <line x1="1800"  y1="1080" x2="960" y2="700"/>
+    <line x1="2120"  y1="1080" x2="960" y2="700"/>
+  </g>
+
+  <!-- Palm trees left -->
+  <g filter="url(#glow)">
+    <rect x="90" y="530" width="14" height="190" fill="#0a0014"/>
+    <path d="M97 530 C 50 470, 30 500, 10 520 M97 530 C 160 500, 180 510, 210 510 M97 530 C 90 470, 70 440, 40 430 M97 530 C 130 500, 160 470, 180 450"
+          stroke="#0a0014" stroke-width="14" fill="none" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="1815" y="540" width="14" height="180" fill="#0a0014"/>
+    <path d="M1822 540 C 1870 480, 1895 500, 1910 520 M1822 540 C 1760 500, 1740 510, 1720 510 M1822 540 C 1830 480, 1850 450, 1880 440 M1822 540 C 1790 500, 1760 470, 1745 450"
+          stroke="#0a0014" stroke-width="14" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- A few stars -->
+  <g fill="#fff">
+    <circle cx="220"  cy="120" r="1.5" opacity="0.7"/>
+    <circle cx="400"  cy="80"  r="1.2" opacity="0.9"/>
+    <circle cx="620"  cy="160" r="1.8" opacity="0.6"/>
+    <circle cx="1340" cy="90"  r="1.5" opacity="0.8"/>
+    <circle cx="1560" cy="140" r="1.2" opacity="0.6"/>
+    <circle cx="1740" cy="60"  r="1.8" opacity="0.7"/>
+  </g>
+</svg>

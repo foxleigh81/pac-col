@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PacCol — Neon Infinite</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="scanlines"></div>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-cell"><span class="hud-label">LEVEL</span><span id="hud-level">1</span></div>
+      <div class="hud-cell"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+      <div class="hud-cell"><span class="hud-label">HIGH</span><span id="hud-high">0</span></div>
+      <div class="hud-cell"><span class="hud-label">LIVES</span><span id="hud-lives">❤❤❤</span></div>
+    </header>
+
+    <main id="stage">
+      <aside id="side-left" class="side-panel">
+        <div class="side-title">RADAR</div>
+        <canvas id="minimap" width="140" height="155"></canvas>
+      </aside>
+      <canvas id="game" width="672" height="744"></canvas>
+      <aside id="side-right" class="side-panel">
+        <div class="side-title">UNLOCKS</div>
+        <div id="ach-stack" class="ach-stack"></div>
+      </aside>
+      <div id="overlay" class="overlay visible">
+        <div class="intro-row">
+          <span class="intro-pac" aria-hidden="true"></span>
+          <span class="intro-ghosts" aria-hidden="true">
+            <span class="g g1"></span><span class="g g2"></span><span class="g g3"></span><span class="g g4"></span>
+          </span>
+        </div>
+        <h1 class="title">PAC<span class="accent">COL</span></h1>
+        <div class="subtitle">For Colette x</div>
+        <ul class="controls">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> — Move</li>
+          <li><kbd>P</kbd> — Pause · <kbd>M</kbd> — Mute · <kbd>B</kbd> — Music · <kbd>C</kbd> — CRT · <kbd>F</kbd> — Fullscreen</li>
+          <li><kbd>Enter</kbd> — Start</li>
+        </ul>
+        <div id="tutorial-tip" class="tutorial-tip" hidden>
+          <div class="tip-title">FIRST TIME?</div>
+          <div class="tip-body">
+            Eat every pellet to clear the level. Big flashing dots are <em>power pellets</em> — eat them to turn the ghosts blue, then chase and devour them for big points. Rare <em>power-ups</em> appear in the maze: grab them for lasers, freeze, bombs, speed boosts, and more.
+            <br /><br />
+            Every 5th level is a <em>special</em>. Every 10th is a <em>boss</em>. Every 8 levels the whole world changes theme. Go for combos by eating pellets without pausing.
+          </div>
+          <button id="tip-dismiss" class="neon-btn small">GOT IT</button>
+        </div>
+        <div id="session-stats" class="session-stats" hidden></div>
+        <div id="daily-tip" class="daily-tip"></div>
+        <div class="start-row">
+          <button id="continue-btn" class="neon-btn" hidden>CONTINUE</button>
+          <button id="start-btn" class="neon-btn">INSERT COIN</button>
+        </div>
+        <div class="start-row small-row">
+          <button id="daily-btn" class="neon-btn small">DAILY CHALLENGE</button>
+          <button id="ach-btn" class="neon-btn small">ACHIEVEMENTS</button>
+        </div>
+        <div id="ach-panel" class="ach-panel" hidden></div>
+      </div>
+    </main>
+
+    <div id="touch-controls" class="touch-only">
+      <button class="touch-btn" data-action="pause">⏸</button>
+      <button class="touch-btn" data-action="fullscreen">⛶</button>
+    </div>
+    <footer id="foot">
+      <span class="dim">PacCol · built with ❤ for Colette</span>
+    </footer>
+
+    <div id="cheat-menu" class="cheat-menu" hidden role="dialog" aria-modal="true" aria-label="Cheat menu">
+      <div class="cheat-card">
+        <div class="cheat-head">
+          <span>🛠 CHEATS</span>
+          <button id="cheat-close" class="cheat-close" aria-label="Close">×</button>
+        </div>
+        <div class="cheat-warn">Achievements are disabled while any cheat is on.</div>
+        <ul class="cheat-list">
+          <li>
+            <button class="cheat-toggle" data-cheat="speed2x">
+              <span class="dot"></span>
+              <span class="cheat-name">2× Speed</span>
+            </button>
+          </li>
+          <li>
+            <button class="cheat-toggle" data-cheat="speed3x">
+              <span class="dot"></span>
+              <span class="cheat-name">3× Speed</span>
+            </button>
+          </li>
+          <li>
+            <button class="cheat-toggle" data-cheat="ghostPause">
+              <span class="dot"></span>
+              <span class="cheat-name">Pause Ghosts</span>
+            </button>
+          </li>
+          <li>
+            <button class="cheat-toggle" data-cheat="invulnerable">
+              <span class="dot"></span>
+              <span class="cheat-name">Invulnerable</span>
+            </button>
+          </li>
+        </ul>
+        <div class="cheat-actions">
+          <button id="cheat-win"  class="cheat-action win">Win Level</button>
+          <button id="cheat-die"  class="cheat-action die">Die Now</button>
+        </div>
+        <div class="cheat-hint">Press <kbd>`</kbd> (backtick) anywhere to toggle this menu</div>
+      </div>
+    </div>
+    <div id="cheat-banner" class="cheat-banner" hidden>CHEATS</div>
+  </div>
+
+  <script src="themes.js"></script>
+  <script src="particles.js"></script>
+  <script src="achievements.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

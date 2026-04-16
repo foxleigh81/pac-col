@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pacBody" cx="38%" cy="35%" r="65%">
+      <stop offset="0%"  stop-color="#fff8a0"/>
+      <stop offset="55%" stop-color="#fff04d"/>
+      <stop offset="100%" stop-color="#e0a000"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="10" fill="#05010f"/>
+
+  <g filter="url(#glow)">
+    <!-- Full Pac-Man body -->
+    <circle cx="32" cy="32" r="24" fill="url(#pacBody)" stroke="#fff04d" stroke-width="0.8"/>
+    <!-- Mouth: triangular wedge cut out toward the right, in bg colour -->
+    <polygon points="32,32 66,14 66,50" fill="#05010f"/>
+  </g>
+
+  <!-- Eye (upper-left of body) -->
+  <circle cx="27" cy="22" r="3" fill="#05010f"/>
+</svg>

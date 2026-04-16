@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"
+     shape-rendering="crispEdges">
+  <!-- Pure NES-era palette and crunchy pixel vibe -->
+  <rect width="1920" height="1080" fill="#000000"/>
+
+  <!-- Pixel stars -->
+  <g fill="#ffffff">
+    <rect x="90"   y="80"  width="6" height="6"/>
+    <rect x="220"  y="140" width="6" height="6"/>
+    <rect x="360"  y="60"  width="6" height="6"/>
+    <rect x="520"  y="120" width="6" height="6"/>
+    <rect x="660"  y="40"  width="6" height="6"/>
+    <rect x="840"  y="100" width="6" height="6"/>
+    <rect x="980"  y="60"  width="6" height="6"/>
+    <rect x="1140" y="140" width="6" height="6"/>
+    <rect x="1280" y="60"  width="6" height="6"/>
+    <rect x="1440" y="120" width="6" height="6"/>
+    <rect x="1580" y="40"  width="6" height="6"/>
+    <rect x="1720" y="100" width="6" height="6"/>
+    <rect x="1860" y="80"  width="6" height="6"/>
+
+    <rect x="140"  y="240" width="4" height="4"/>
+    <rect x="460"  y="280" width="4" height="4"/>
+    <rect x="780"  y="240" width="4" height="4"/>
+    <rect x="1060" y="280" width="4" height="4"/>
+    <rect x="1360" y="240" width="4" height="4"/>
+    <rect x="1660" y="280" width="4" height="4"/>
+  </g>
+
+  <!-- Chunky pixel mountains -->
+  <g fill="#2121ff">
+    <!-- Left mountain -->
+    <rect x="60"  y="720" width="24" height="24"/>
+    <rect x="84"  y="696" width="24" height="24"/>
+    <rect x="108" y="672" width="24" height="24"/>
+    <rect x="132" y="648" width="24" height="24"/>
+    <rect x="156" y="624" width="24" height="24"/>
+    <rect x="180" y="648" width="24" height="24"/>
+    <rect x="204" y="672" width="24" height="24"/>
+    <rect x="228" y="696" width="24" height="24"/>
+    <rect x="252" y="720" width="24" height="24"/>
+    <!-- fill -->
+    <rect x="84"  y="720" width="168" height="24"/>
+    <rect x="108" y="696" width="120" height="24"/>
+    <rect x="132" y="672" width="72"  height="24"/>
+    <rect x="156" y="648" width="24"  height="24"/>
+
+    <!-- Right mountain -->
+    <rect x="1620" y="720" width="24" height="24"/>
+    <rect x="1644" y="696" width="24" height="24"/>
+    <rect x="1668" y="672" width="24" height="24"/>
+    <rect x="1692" y="648" width="24" height="24"/>
+    <rect x="1716" y="624" width="24" height="24"/>
+    <rect x="1740" y="648" width="24" height="24"/>
+    <rect x="1764" y="672" width="24" height="24"/>
+    <rect x="1788" y="696" width="24" height="24"/>
+    <rect x="1812" y="720" width="24" height="24"/>
+    <rect x="1644" y="720" width="168" height="24"/>
+    <rect x="1668" y="696" width="120" height="24"/>
+    <rect x="1692" y="672" width="72"  height="24"/>
+    <rect x="1716" y="648" width="24"  height="24"/>
+  </g>
+  <!-- Snowy peaks -->
+  <g fill="#ffffff">
+    <rect x="156" y="624" width="24" height="24"/>
+    <rect x="1716" y="624" width="24" height="24"/>
+  </g>
+
+  <!-- Pixel ground -->
+  <g fill="#0000aa">
+    <rect x="0" y="744" width="1920" height="336"/>
+  </g>
+  <!-- Ground highlights -->
+  <g fill="#2121ff">
+    <rect x="0"  y="744" width="1920" height="6"/>
+    <rect x="0"  y="780" width="60" height="6"/>
+    <rect x="120" y="780" width="84" height="6"/>
+    <rect x="240" y="780" width="60" height="6"/>
+    <rect x="360" y="780" width="108" height="6"/>
+    <rect x="540" y="780" width="72" height="6"/>
+    <rect x="660" y="780" width="96" height="6"/>
+    <rect x="840" y="780" width="60" height="6"/>
+    <rect x="960" y="780" width="84" height="6"/>
+    <rect x="1080" y="780" width="60" height="6"/>
+    <rect x="1200" y="780" width="72" height="6"/>
+    <rect x="1320" y="780" width="84" height="6"/>
+    <rect x="1440" y="780" width="60" height="6"/>
+    <rect x="1560" y="780" width="96" height="6"/>
+    <rect x="1680" y="780" width="72" height="6"/>
+    <rect x="1800" y="780" width="84" height="6"/>
+  </g>
+
+  <!-- A tiny Pac-Man silhouette in upper left for charm -->
+  <g transform="translate(120 420)">
+    <!-- body circle-ish in pixels -->
+    <g fill="#ffff00">
+      <rect x="12" y="0"  width="48" height="6"/>
+      <rect x="6"  y="6"  width="60" height="6"/>
+      <rect x="0"  y="12" width="48" height="6"/>
+      <rect x="0"  y="18" width="36" height="6"/>
+      <rect x="0"  y="24" width="36" height="6"/>
+      <rect x="0"  y="30" width="48" height="6"/>
+      <rect x="6"  y="36" width="60" height="6"/>
+      <rect x="12" y="42" width="48" height="6"/>
+    </g>
+    <!-- eye -->
+    <rect x="24" y="6" width="6" height="6" fill="#000000"/>
+  </g>
+
+  <!-- Pixel pellets row -->
+  <g fill="#ffb897">
+    <rect x="240" y="480" width="6" height="6"/>
+    <rect x="264" y="480" width="6" height="6"/>
+    <rect x="288" y="480" width="6" height="6"/>
+    <rect x="312" y="480" width="6" height="6"/>
+    <rect x="336" y="480" width="6" height="6"/>
+    <rect x="360" y="480" width="6" height="6"/>
+    <rect x="384" y="480" width="6" height="6"/>
+    <rect x="408" y="480" width="6" height="6"/>
+    <rect x="432" y="480" width="6" height="6"/>
+    <rect x="456" y="480" width="6" height="6"/>
+    <rect x="480" y="480" width="6" height="6"/>
+    <rect x="504" y="480" width="6" height="6"/>
+  </g>
+  <!-- Power pellet -->
+  <g fill="#ffb897">
+    <rect x="540" y="474" width="18" height="18"/>
+  </g>
+
+  <!-- Tiny ghost silhouette, right side -->
+  <g transform="translate(1740 420)" fill="#ff0000">
+    <rect x="12" y="0"  width="48" height="6"/>
+    <rect x="6"  y="6"  width="60" height="6"/>
+    <rect x="0"  y="12" width="72" height="6"/>
+    <rect x="0"  y="18" width="72" height="6"/>
+    <rect x="0"  y="24" width="72" height="6"/>
+    <rect x="0"  y="30" width="72" height="6"/>
+    <rect x="0"  y="36" width="72" height="6"/>
+    <rect x="0"  y="42" width="12" height="6"/>
+    <rect x="24" y="42" width="24" height="6"/>
+    <rect x="60" y="42" width="12" height="6"/>
+  </g>
+  <!-- eyes -->
+  <g transform="translate(1740 420)" fill="#ffffff">
+    <rect x="18" y="18" width="12" height="12"/>
+    <rect x="42" y="18" width="12" height="12"/>
+  </g>
+  <g transform="translate(1740 420)" fill="#2121ff">
+    <rect x="24" y="24" width="6" height="6"/>
+    <rect x="48" y="24" width="6" height="6"/>
+  </g>
+
+  <!-- Scanline texture at bottom for CRT vibe -->
+  <g fill="#000000" opacity="0.25">
+    <rect x="0" y="800" width="1920" height="2"/>
+    <rect x="0" y="810" width="1920" height="2"/>
+    <rect x="0" y="820" width="1920" height="2"/>
+    <rect x="0" y="830" width="1920" height="2"/>
+    <rect x="0" y="840" width="1920" height="2"/>
+    <rect x="0" y="850" width="1920" height="2"/>
+    <rect x="0" y="860" width="1920" height="2"/>
+    <rect x="0" y="870" width="1920" height="2"/>
+  </g>
+</svg>
