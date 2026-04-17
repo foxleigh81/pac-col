@@ -469,10 +469,13 @@
       grid[r] = new Array(COLS).fill(T.WALL);
     }
 
-    // Pick a layout style per level so mazes don't all feel identical.
-    // Level 1 stays "classic" for a gentle intro.
-    const styleNames = ['classic', 'sparse', 'tight', 'open'];
-    const mazeStyle = level === 1 ? 'classic' : styleNames[Math.floor(Math.random() * styleNames.length)];
+    // Pick a layout style per level. Tuned forgiving: "tight" is retired
+    // entirely, levels 1–3 are always "open" so the player has a gentle
+    // on-ramp, and later levels rotate between friendly styles.
+    const styleNames = ['open', 'sparse', 'classic'];
+    const mazeStyle = level <= 3
+      ? 'open'
+      : styleNames[Math.floor(Math.random() * styleNames.length)];
 
     const halfCols = Math.floor(COLS / 2); // 14
     // We'll carve the left half then mirror to the right.
@@ -545,13 +548,13 @@
       stack.push(nxt);
     }
 
-    // Add extra random openings to create loops (so it doesn't feel like a maze).
-    // Style affects both the loop chance and the density of early carvings.
-    let baseLoop = 0.32 + level * 0.01;
-    if (mazeStyle === 'sparse') baseLoop += 0.15;
+    // Add extra random openings to create loops (so it doesn't feel like a
+    // maze). Tuned forgiving: high baseline so mazes default to lots of
+    // shortcuts / escape routes. "tight" style is retired so we only raise.
+    let baseLoop = 0.55 + level * 0.008;
+    if (mazeStyle === 'sparse') baseLoop += 0.10;
     else if (mazeStyle === 'open') baseLoop += 0.25;
-    else if (mazeStyle === 'tight') baseLoop -= 0.12;
-    const loopChance = clamp(baseLoop, 0.12, 0.7);
+    const loopChance = clamp(baseLoop, 0.5, 0.85);
     for (let r = 2; r < ROWS - 2; r++) {
       for (let c = 2; c < halfCols; c++) {
         if (grid[r][c] !== T.WALL) continue;
@@ -853,7 +856,7 @@
       this.scatterTarget = scatterTarget;
       this.state = 'scatter';  // scatter | chase | frightened | eaten
       this.inHouse = name !== 'blinky';
-      this.releaseDelay = { blinky: 0, pinky: 2, inky: 6, clyde: 10 }[name];
+      this.releaseDelay = { blinky: 0, pinky: 4, inky: 10, clyde: 18 }[name];
       this.spawn = { c, r };
     }
     setState(s) {
@@ -944,12 +947,13 @@
       let s = this.speed;
       if (this.state === 'frightened') s *= 0.55;
       if (this.state === 'eaten') s *= 1.8;
-      // "Cruise elroy"-style ramp: accelerate as pellets deplete (base ×1.0 → ×1.25)
+      // "Cruise elroy"-style ramp: accelerate as pellets deplete.
+      // Softened (×1.0 → ×1.10) so late-game doesn't feel relentless.
       let pelletFrac = game.initialPellets
         ? (game.initialPellets - game.pelletCount) / game.initialPellets : 0;
       if (!isFinite(pelletFrac)) pelletFrac = 0;
       if (this.state !== 'frightened' && this.state !== 'eaten') {
-        s *= 1 + 0.25 * Math.max(0, Math.min(1, pelletFrac));
+        s *= 1 + 0.10 * Math.max(0, Math.min(1, pelletFrac));
       }
       const maze = game.maze;
 
@@ -1066,7 +1070,7 @@
         invulnerable: false,
       };
       this._kbuf = '';   // keypress buffer for the cheat-menu trigger
-      this.lives = 3;
+      this.lives = 5;
       this.paused = false;
       this.running = false;
       this.state = 'title';     // title | ready | playing | death | levelclear | gameover
@@ -1409,16 +1413,20 @@
     }
 
     modeSchedule() {
-      // Classic-ish schedule; gets harder with level
+      // Classic-ish schedule. Tuned forgiving: scatter phases are longer
+      // (ghosts retreat to their corners, giving breathing room) and chase
+      // phases are shorter so pressure is intermittent.
       const L = this.level;
+      const scatter = Math.max(5, 10 - L * 0.1);     // 10s early → floor 5s
+      const chase   = Math.min(18, 12 + L * 0.2);    // 12s early → up to 18s
       const base = [
-        { mode: 'scatter', t: Math.max(3, 7 - L * 0.1) },
-        { mode: 'chase',   t: 20 },
-        { mode: 'scatter', t: Math.max(3, 7 - L * 0.1) },
-        { mode: 'chase',   t: 20 },
-        { mode: 'scatter', t: 5 },
-        { mode: 'chase',   t: 20 },
-        { mode: 'scatter', t: 5 },
+        { mode: 'scatter', t: scatter },
+        { mode: 'chase',   t: chase   },
+        { mode: 'scatter', t: scatter },
+        { mode: 'chase',   t: chase   },
+        { mode: 'scatter', t: 7       },
+        { mode: 'chase',   t: chase   },
+        { mode: 'scatter', t: 7       },
         { mode: 'chase',   t: Infinity },
       ];
       return base;
@@ -1562,8 +1570,10 @@
         }, 500);
       }
       this.pacman = new Pacman(this.maze.pacSpawn.c, this.maze.pacSpawn.r);
-      const baseSpeed = 7.0 + Math.min(this.level * 0.25, 5);
-      this.pacman.speed = 7.5 + Math.min(this.level * 0.2, 4);
+      // Tuned for Colette: gentle default speeds + gentle per-level ramp.
+      // Pac-Man always a little faster than ghosts so running away works.
+      const baseSpeed  = 5.3 + Math.min(this.level * 0.10, 1.8);   // ghost  5.3 → 7.1
+      this.pacman.speed = 6.0 + Math.min(this.level * 0.08, 1.5);   // pacman 6.0 → 7.5
       this.pacmanBaseSpeed = this.pacman.speed;
       // Reapply cheat-driven speed multiplier (resets on every new pacman)
       this.recomputePacmanSpeed();
@@ -1593,14 +1603,16 @@
       const mod = this.pickLevelModifier(this.level);
       if (mod) {
         if (mod.type === 'ghostrush') {
-          this.ghosts.forEach((g) => { g.speed *= 1.5; });
+          // Softened from 1.5× → 1.25× so it's a challenge, not a death sentence
+          this.ghosts.forEach((g) => { g.speed *= 1.25; });
         } else if (mod.type === 'boss') {
-          // Spawn a 5th "Phantom" ghost — pale, quick, direct-target
+          // Spawn a 5th "Phantom" ghost — pale, direct-target, only marginally
+          // faster than the others (was 1.15× → 1.05×).
           const spawn = this.maze.ghostSpawns[1];    // Pinky slot
           const phantom = new Ghost(spawn.c, spawn.r, '#e8e0ff', 'phantom',
                                     { c: Math.floor(COLS / 2), r: Math.floor(ROWS / 2) });
-          phantom.speed = baseSpeed * 1.15;
-          phantom.releaseDelay = 3.5;
+          phantom.speed = baseSpeed * 1.05;
+          phantom.releaseDelay = 6;
           this.ghosts.push(phantom);
         } else if (mod.type === 'fruitrush') {
           // Remove all ghosts (park them in the house) and clear pellets
@@ -2279,7 +2291,7 @@
       });
       this.level = 1;
       this.score = 0;
-      this.lives = 3;
+      this.lives = 5;
       this.themeOrder = this.buildThemeOrder();
       this.stats = { pelletsEaten: 0, powerPelletsEaten: 0, ghostsEaten: 0,
                      fruitsEaten: 0, powerupsPicked: 0, bestCombo: 0, deaths: 0 };
@@ -2366,7 +2378,8 @@
       const pal = this.theme.palette;
       const { x, y } = this.pacman.pos;
       if (power) {
-        this.frightTime = Math.max(3, 8 - this.level * 0.3);
+        // Longer frightened window — more time to actually chain ghosts.
+        this.frightTime = Math.max(5, 12 - this.level * 0.25);
         this.frightChain = 0;
         this.ghosts.forEach((g) => { if (g.state !== 'eaten') g.setState('frightened'); });
         this.audio.powerPellet();
@@ -2750,7 +2763,7 @@
         g.c = s.c; g.r = s.r; g.dir = { ...DIR.LEFT };
         g.state = 'scatter';
         g.inHouse = g.name !== 'blinky';
-        g.releaseDelay = { blinky: 0, pinky: 2, inky: 6, clyde: 10 }[g.name];
+        g.releaseDelay = { blinky: 0, pinky: 4, inky: 10, clyde: 18 }[g.name];
         g.speed = baseSpeed;
       });
       this.state = 'ready';
